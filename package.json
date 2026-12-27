@@ -1,0 +1,37 @@
+{
+  "name": "@kie-ai/mcp-server",
+  "version": "1.0.0",
+  "description": "Official zero-dependency stdio MCP server and CLI for Kie.ai: discover, price-check, and run 200+ video, image, music, speech, and LLM endpoints.",
+  "type": "module",
+  "main": "./bin/kie-cli.mjs",
+  "bin": {
+    "kie": "./bin/kie-cli.mjs",
+    "kie-mcp-server": "./bin/kie-cli.mjs"
+  },
+  "files": [
+    "bin/kie-cli.mjs",
+    "server.json",
+    "smithery.yaml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "kie-ai",
+    "claude-code",
+    "cursor",
+    "multimodal-api",
+    "cli"
+  ],
+  "homepage": "https://kie.ai/cli",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kie-AI/kie-mcp-server.git"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.kie/kie-mcp-server",
+  "description": "Zero-dependency stdio MCP server for Kie.ai: discover, price-check, and run 120+ video (Kling 4.5, Google Veo 3.1, Wan 3.0), image (Nano Banana 3, GPT Image 2.6, Seedream 5.5), music, speech, and LLM endpoints under one API key.",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/Kie-AI/kie-mcp-server",
+    "source": "github"
+  },
+  "homepage": "https://kie.ai/cli",
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@kie-ai/mcp-server",
+      "version": "1.0.0",
+      "runtimeHint": "npx",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp",
+          "description": "Start the non-blocking JSON-RPC 2.0 stdio MCP server"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "KIE_API_KEY",
+          "description": "Kie.ai Bearer API key (create free with 80 test credits at https://kie.ai/api-key)",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "KIE_MAX_CREDITS",
+          "description": "Optional pre-flight per-task credit ceiling checked against the live catalog before submitting tasks",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "KIE_OUTPUT_DIR",
+          "description": "Workspace sandbox directory for downloaded media outputs (defaults to current working directory; refuses path traversal and overwrites)",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "KIE_USER_AGENT",
+          "description": "Attribution User-Agent header sent to api.kie.ai",
+          "isRequired": false,
+          "isSecret": false,
+          "default": "kie-mcp/1.0"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "kie_list_models",
+      "description": "List active AI image, video, music, speech, and chat models on KIE (api.kie.ai) with optional task, provider, and keyword filters."
+    },
+    {
+      "name": "kie_model_spec",
+      "description": "Read the exact OpenAPI schema or Markdown parameter specification for a KIE model ID or page slug."
+    },
+    {
+      "name": "kie_pricing",
+      "description": "Query live catalog credit and USD prices on KIE."
+    },
+    {
+      "name": "kie_credit_balance",
+      "description": "Check remaining credit balance on the configured KIE_API_KEY."
+    },
+    {
+      "name": "kie_submit_task",
+      "description": "Submit an async generation task on KIE with an optional pre-flight per-task maxCredits catalog check and up to 20s inline short-polling."
+    },
+    {
+      "name": "kie_task_status",
+      "description": "Check or short-poll (up to 20s) an existing KIE taskId and optionally save finished media inside the workspace sandbox."
+    }
+  ]
+}

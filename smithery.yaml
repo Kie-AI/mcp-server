@@ -1,0 +1,28 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - kieApiKey
+    properties:
+      kieApiKey:
+        type: string
+        description: "Your Kie.ai API key (get 80 free starter credits at https://kie.ai/api-key)"
+      kieMaxCredits:
+        type: number
+        description: "Optional pre-flight per-task maximum credit guard (blocks tasks whose catalog upper bound exceeds this number)"
+      kieOutputDir:
+        type: string
+        description: "Optional workspace directory for saving generated images, videos, and audio files"
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', '@kie-ai/mcp-server', 'mcp'],
+      env: {
+        KIE_API_KEY: config.kieApiKey,
+        KIE_USER_AGENT: 'kie-mcp/1.0',
+        ...(config.kieMaxCredits !== undefined ? { KIE_MAX_CREDITS: String(config.kieMaxCredits) } : {}),
+        ...(config.kieOutputDir ? { KIE_OUTPUT_DIR: config.kieOutputDir } : {})
+      }
+    })
