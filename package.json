@@ -31,7 +31,7 @@
   "homepage": "https://kie.ai/cli",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Kie-AI/kie-mcp-server.git"
+    "url": "https://github.com/Kie-AI/mcp-server.git"
   },
   "license": "MIT"
 }

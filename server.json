@@ -4,7 +4,7 @@
   "description": "Zero-dependency stdio MCP server for Kie.ai: discover, price-check, and run 120+ video (Kling 4.5, Google Veo 3.1, Wan 3.0), image (Nano Banana 3, GPT Image 2.6, Seedream 5.5), music, speech, and LLM endpoints under one API key.",
   "status": "active",
   "repository": {
-    "url": "https://github.com/Kie-AI/kie-mcp-server",
+    "url": "https://github.com/Kie-AI/mcp-server",
     "source": "github"
   },
   "homepage": "https://kie.ai/cli",
