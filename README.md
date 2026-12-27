@@ -1,5 +1,7 @@
 # Kie.ai Official MCP Server & CLI (`@kie-ai/mcp-server`)
 
+[![Kie-AI/mcp-server MCP server](https://glama.ai/mcp/servers/Kie-AI/mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/Kie-AI/mcp-server)
+
 Zero-dependency Node.js 18+ `stdio` Model Context Protocol (MCP) server (`protocolVersion: "2024-11-05"`) and command-line interface for [Kie.ai](https://kie.ai/cli). Give Claude Code, Claude Desktop, Cursor, Windsurf, and Cline direct tool access to **200+ video, image, music, speech, and chat models** under one `KIE_API_KEY`—with conservative pre-flight `maxCredits` catalog checks and non-blocking short-polling.
 
 ---
@@ -87,6 +89,15 @@ node bin/kie-cli.mjs mcp
 | `KIE_MAX_CREDITS` | No | Pre-flight per-task catalog credit ceiling; exits with code `3` before sending network requests if exceeded |
 | `KIE_OUTPUT_DIR` | No | Workspace directory sandbox for downloaded media outputs (defaults to `process.cwd()`) |
 | `KIE_API_BASE` | No | API origin override (defaults to `https://api.kie.ai`) |
+
+---
+
+## 5. Inspect & Test Online on Glama
+
+You can browse all exposed tool schemas, inspect the server's quality score, and test `Kie-AI/mcp-server` online before installing locally:
+
+- **Glama MCP Server Listing**: [https://glama.ai/mcp/servers/Kie-AI/mcp-server](https://glama.ai/mcp/servers/Kie-AI/mcp-server)
+- **Online MCP Inspector**: [https://glama.ai/mcp/inspector](https://glama.ai/mcp/inspector)
 
 ## License
 
